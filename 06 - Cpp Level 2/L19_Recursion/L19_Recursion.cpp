@@ -30,9 +30,10 @@ int CalculatePower(int base, int power)
 
 int main()
 {
-	 PrintNambers(1, 5);
-	 PrintReverseNumbers(10, 1);
-	 cout << CalculatePower(2, 4);
+	PrintNambers(1, 55454885); // error: stack overflow because of too many recursive calls
+	PrintNambers(1, 10);
+	// PrintReverseNumbers(10, 1);
+	 //cout << CalculatePower(2, 4);
 
 	return 0;
 }

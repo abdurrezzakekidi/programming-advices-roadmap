@@ -30,7 +30,8 @@ int main()
 
     
 
-    //ptr memory released
+    //ptr memory released 
+    // Use delete[] to release dynamically allocated memory and prevent memory leaks.
     delete[] ptr;
 
 
