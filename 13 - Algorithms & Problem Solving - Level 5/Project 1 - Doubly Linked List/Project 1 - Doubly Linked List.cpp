@@ -28,6 +28,13 @@ int main()
 
     cout << "\nNode Value is: " << N->value;
 
+    //cout << "\nItem(2) Value is: " << MydblLinkedList.GetItem(2);
+    //MydblLinkedList.UpdateItem(2, 500);
+    //cout << "\nAfter Updating Item(2):  " << "\n";
+    MydblLinkedList.InsertAfter(4, 320);
+    cout << "\n After Insert: " << "\n";
+    MydblLinkedList.PrintList();
+
     /*cout << "\nLinked List Contenet:\n";
     MydblLinkedList.PrintList();
     MydblLinkedList.Reverse();

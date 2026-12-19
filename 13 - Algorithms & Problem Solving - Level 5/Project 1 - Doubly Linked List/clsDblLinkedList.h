@@ -260,5 +260,47 @@ public:
 
     }
 
+    T GetItem(const short Index)
+    {
+        Node* ItemNode = GetNodeByIndex(Index);
+
+        if (ItemNode == NULL)
+            return NULL;
+        else
+            return ItemNode->value;
+       
+    }
+
+    bool UpdateItem(const short Index, T NewValue)
+    {
+        Node* ItemNode = GetNodeByIndex(Index);
+        if (ItemNode != NULL)
+        {
+            ItemNode->value = NewValue;
+            return true;
+        }
+        else
+            return false;
+       
+
+    }
+
+    bool InsertAfter(const short Index, T value)
+    {
+        Node* ItemNode = GetNodeByIndex(Index);
+
+        if (ItemNode != NULL)
+        {
+            InsertAfter(ItemNode, value);
+            return true;
+
+        }
+        else
+            return false;
+        
+       
+        
+    }
+
 };
 
