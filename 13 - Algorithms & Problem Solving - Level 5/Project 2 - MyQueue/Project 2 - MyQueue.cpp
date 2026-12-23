@@ -8,11 +8,11 @@ int main()
 {
     clsMyQueue <int> MyQueue;
 
-    MyQueue.push(10);
-    MyQueue.push(20);
-    MyQueue.push(30);
-    MyQueue.push(40);
-    MyQueue.push(50);
+    MyQueue.Push(10);
+    MyQueue.Push(20);
+    MyQueue.Push(30);
+    MyQueue.Push(40);
+    MyQueue.Push(50);
 
     cout << "Queue: \n";
     MyQueue.Print();

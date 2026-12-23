@@ -13,7 +13,7 @@ protected:
 
 public:
 
-	void push(const int& value)
+	void Push(const int& value)
 	{
 		_MyList.InsertAtEnd(value);
 	}
