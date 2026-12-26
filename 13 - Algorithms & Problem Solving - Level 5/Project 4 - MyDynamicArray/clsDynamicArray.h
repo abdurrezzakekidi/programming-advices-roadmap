@@ -86,7 +86,7 @@ public:
 
 	}
 
-	T GetItem(unsigned int index)
+	T GetItem(unsigned short index)
 	{
 		  return OriginalArray[index];
 	}
@@ -116,5 +116,140 @@ public:
 		_TempArray = new T[0];
 		delete[] OriginalArray;
 		OriginalArray = _TempArray;
+	}
+
+	// # Extenstion 5
+	bool DeleteItemAt(const short index)
+	{
+
+		if (index >= _Size || _Size < 0)
+		{
+			return false;
+		}
+		
+		_Size--;
+
+		_TempArray = new T[_Size];
+
+		// copy all before index 
+		for (int i = 0; i < index; i++)
+		{
+			_TempArray[i] = OriginalArray[i];
+		}
+
+		// copy all after index
+		for (int i = index + 1; i < _Size + 1; i++)
+		{
+			_TempArray[i - 1] = OriginalArray[i];
+		}
+		delete[] OriginalArray;
+		OriginalArray = _TempArray;
+		return true;
+	}
+
+	// # Extension 6 to 7
+
+	void DeleteFirstItem()
+	{
+		DeleteItemAt(0);
+	}
+
+	void DeleteLastItem()
+	{
+		DeleteItemAt(_Size - 1);
+	}
+
+	// # Extension 8 to 9
+	int Find(T Value)
+	{
+		for (int i = 0; i < _Size; i++)
+		{
+			if (OriginalArray[i] == Value)
+			{
+				return i;
+			}
+		}
+
+		return -1;
+	}
+			
+	bool DeleteItem(T value)
+	{
+		int index = Find(value);
+		if (index == -1)
+			return false;
+
+		else
+			DeleteItemAt(index);
+		    return true;
+	}
+
+	// Extension 10
+	bool InsertAt(T index, T value) {
+
+		if (index > _Size || index < 0)
+		{
+			return false;
+		}
+
+		_Size++;
+
+		_TempArray = new T[_Size];
+
+		//copy all before index
+		for (int i = 0; i < index; i++)
+		{
+			_TempArray[i] = OriginalArray[i];
+		}
+
+		_TempArray[index] = value;
+
+		//copy all after index
+		for (int i = index; i < _Size - 1; i++)
+		{
+			_TempArray[i + 1] = OriginalArray[i];
+		}
+
+		delete[] OriginalArray;
+		OriginalArray = _TempArray;
+		return true;
+
+	}
+
+	// Extensions #11 to #14
+	void InsertAtBeginning(T value)
+	{
+		InsertAt(0, value);
+	}
+
+	bool InsertBefore(T index, T value)
+	{
+		if (index < 1)
+		{
+			return InsertAt(index 0, value);
+		}
+		else
+			return InsertAt(index - 1, value);
+		
+		
+
+
+
+		
+	}
+
+	bool InsertAfter(T index, T value)
+	{
+		if (index >= _Size)
+		{
+			return InsertAt(_Size -1, value);
+		}
+		else
+			return InsertAt(index + 1, value);
+	}
+
+	bool InsertAtEnd(T value)
+	{
+		return InsertAt(_Size, value);
 	}
 };

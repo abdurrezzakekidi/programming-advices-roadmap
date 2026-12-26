@@ -20,7 +20,70 @@ int main()
 
     MyDynamicArray.PrintList();
 
-    MyDynamicArray.Resize(3);
+    MyDynamicArray.InsertAt(2, 82);
+    cout << "\n\nArray after insert 82 at index 2:";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+
+    MyDynamicArray.InsertAtBeginning(120);
+    cout << "\n\nArray after insert 120 at Beginning:";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+    cout << "\n__________________________________________\n";
+    MyDynamicArray.InsertBefore(2,500);
+    cout << "\n\nArray after insert 500 before index: 2";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+    cout << "\n__________________________________________\n";
+    MyDynamicArray.InsertAfter(2, 750);
+    cout << "\n\nArray after insert 750 after index: 2";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+    cout << "\n__________________________________________\n";
+    MyDynamicArray.InsertAtEnd(800);
+    cout << "\n\nArray after insert 800 at End:";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+    cout << "\n__________________________________________\n";
+    int index = MyDynamicArray.Find(30);
+
+    if (index == -1)
+        cout << "\nItem was not Found -(\n ";
+    else
+        cout << "\n 30 is found at index: " << index;
+
+    cout << "\n__________________________________________\n";
+    MyDynamicArray.DeleteItem(30);
+    cout << "\nArray Items after deleting 30:\n";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList(); 
+
+
+    /*MyDynamicArray.DeleteFirstItem();
+    cout << "\nArray Items after deleting FirstItem:\n";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+    cout << "\n__________________________________________\n";
+
+    MyDynamicArray.DeleteLastItem();
+    cout << "\nArray Items after deleting LastItem:\n";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();
+
+
+
+    cout << "\n__________________________________________\n";
+    MyDynamicArray.DeleteItemAt(2);
+    cout << "\nArray Items after deleting item(2):\n";
+    cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
+    MyDynamicArray.PrintList();*/
+
+   /* MyDynamicArray.Resize(3);
     cout << "\nArray Size: " << MyDynamicArray.Size() << "\n";
     cout << "\nArray Items after resize to 3 :\n";
     MyDynamicArray.PrintList();
@@ -40,7 +103,7 @@ int main()
 
     MyDynamicArray.Clear();
     cout << "\nArray Items after Clear :\n";
-    MyDynamicArray.PrintList();
+    MyDynamicArray.PrintList();*/
 }
 
 
