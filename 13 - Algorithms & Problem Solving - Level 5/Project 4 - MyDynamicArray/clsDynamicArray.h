@@ -1,5 +1,5 @@
 #pragma once
-#include "D://MyCPP_Libs/clsUtil.h";
+#include "D://MyCPP_Libs/clsUtil.h"
 using namespace std;
 
 template <class T>
@@ -96,11 +96,12 @@ public:
 		_TempArray = new T[_Size];
 		int counter = 0;
 
-		for (int i = _Size; i >= 0; i--)
+		for (int i = _Size - 1; i >= 0; i--)
 		{
 			_TempArray[counter] = OriginalArray[i];
 			counter++;
 		}
+
 		delete[] OriginalArray;
 		OriginalArray = _TempArray;
 	}
@@ -185,26 +186,25 @@ public:
 	}
 
 	// Extension 10
-	bool InsertAt(T index, T value) {
-
-		if (index > _Size || index < 0)
-		{
+	bool InsertAt(const int index, T value)
+	{
+		if (index < 0 || index > _Size)
 			return false;
-		}
 
 		_Size++;
 
 		_TempArray = new T[_Size];
 
-		//copy all before index
+		// Copy all before index
 		for (int i = 0; i < index; i++)
 		{
 			_TempArray[i] = OriginalArray[i];
 		}
 
+		// Insert new value
 		_TempArray[index] = value;
 
-		//copy all after index
+		// Copy all after index
 		for (int i = index; i < _Size - 1; i++)
 		{
 			_TempArray[i + 1] = OriginalArray[i];
@@ -212,42 +212,35 @@ public:
 
 		delete[] OriginalArray;
 		OriginalArray = _TempArray;
+
 		return true;
-
 	}
 
-	// Extensions #11 to #14
-	void InsertAtBeginning(T value)
+	// Extension 11
+	bool InsertAtBeginning(T value)
 	{
-		InsertAt(0, value);
+		return InsertAt(0, value);
 	}
 
-	bool InsertBefore(T index, T value)
+	// Extension 12
+	bool InsertBefore(const int index, T value)
 	{
-		if (index < 1)
-		{
-			return InsertAt(index 0, value);
-		}
-		else
-			return InsertAt(index - 1, value);
-		
-		
+		if (index < 0 || index >= _Size)
+			return false;
 
-
-
-		
+		return InsertAt(index, value);
 	}
 
-	bool InsertAfter(T index, T value)
+	// Extension 13
+	bool InsertAfter(const int index, T value)
 	{
-		if (index >= _Size)
-		{
-			return InsertAt(_Size -1, value);
-		}
-		else
-			return InsertAt(index + 1, value);
+		if (index < 0 || index >= _Size)
+			return false;
+
+		return InsertAt(index + 1, value);
 	}
 
+	// Extension 14
 	bool InsertAtEnd(T value)
 	{
 		return InsertAt(_Size, value);
